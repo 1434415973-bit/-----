@@ -1,0 +1,137 @@
+/* 引入搞怪涂鸦字体 */
+@import url('https://fonts.googleapis.com/css2?family=Finger+Paint&family=Gaegu:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 整站默认 125% 缩放（与用户浏览器缩放习惯一致的最小侵入做法） */
+  html {
+    zoom: 125%;
+  }
+
+  html,
+  body {
+    @apply min-h-full antialiased;
+  }
+
+  #root {
+    @apply min-h-full antialiased;
+    background-color: #ffffff;
+  }
+}
+
+@layer utilities {
+  /* 文字弹出弹跳动画 */
+  @keyframes wacky-pop {
+    0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+    60% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* 文字持续轻微晃动摇摆 */
+  @keyframes wacky-sway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-2px) rotate(-1deg); }
+    75% { transform: translateY(1px) rotate(1.5deg); }
+  }
+
+  .animate-wacky-pop {
+    display: inline-block;
+    animation: wacky-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .animate-wacky-float {
+    display: inline-block;
+    animation: wacky-sway 2.5s ease-in-out infinite;
+  }
+
+  /* 组合动画：既弹出又持续摇摆 */
+  .animate-wacky-all {
+    display: inline-block;
+    animation: 
+      wacky-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+      wacky-sway 2.5s ease-in-out 0.4s infinite;
+  }
+
+  /* 点赞数字向上漂浮并消失 */
+  @keyframes like-float-up {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-40px); opacity: 0; }
+  }
+
+  /* 爱心脉冲放大 */
+  @keyframes heart-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+
+  /* 评论淡入上移 */
+  @keyframes comment-slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* 回复框滑入 */
+  @keyframes reply-slide-in {
+    from { max-height: 0; opacity: 0; transform: translateY(-10px); }
+    to { max-height: 200px; opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-like-float {
+    animation: like-float-up 0.8s ease-out forwards;
+  }
+
+  .animate-heart-pulse {
+    animation: heart-pulse 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .animate-comment-in {
+    animation: comment-slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-reply-in {
+    animation: reply-slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes logo-success-fade {
+    0% {
+      opacity: 0;
+      transform: scale(0.9) translateY(10px);
+    }
+    30% {
+      opacity: 0.25;
+      transform: scale(1) translateY(0);
+    }
+    70% {
+      opacity: 0.25;
+      transform: scale(1) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.05) translateY(-10px);
+    }
+  }
+
+  .animate-logo-success {
+    animation: logo-success-fade 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes menu-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.9) translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .animate-menu-pop {
+    animation: menu-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+}

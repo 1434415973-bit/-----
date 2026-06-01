@@ -1,0 +1,19 @@
+/* 仅在玻璃按钮内侧叠一层，不改外层 Glass 外观 */
+
+.glass-pill-hover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow: visible; /* 允许果冻弹跳时稍微溢出 */
+  transform: translateZ(0);
+}
+
+.glass-pill-hover__label {
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
